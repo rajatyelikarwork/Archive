@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project — Archive Rajat Yelikar</title>
+<link rel="preload" href="assets/fonts/GlacialIndifference-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grid-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<nav class="nav">
+  <a class="plus" href="index.html" aria-label="Home">+</a>
+  <a href="index.html#works" class="on">Works</a>
+  <a href="index.html#intent">Intent</a>
+  <a href="about.html">About</a>
+  <a href="index.html#contact">Contact</a>
+  <span class="e"></span>
+</nav>
+
+<main id="main"></main>
+
+<div class="pager"><a id="prev" href="#">Previous</a><span></span><span></span><span></span><span></span><a id="next" href="#">Next</a></div>
+
+<div class="bar"><button class="invert-btn" type="button">Invert color</button><span class="cp">&copy; rajatyelikar</span></div>
+
+<script src="main.js"></script>
+<script>
+  var id=+(new URLSearchParams(location.search).get('p')||2);
+  var idx=PROJECTS.findIndex(function(x){return x.id===id}); if(idx<0)idx=0;
+  var p=PROJECTS[idx];
+  document.title=p.title+' — Archive Rajat Yelikar';
+  var meta='';
+  [['Location',p.loc],['Type',p.type],['Built area',p.area]].forEach(function(r){if(r[1])meta+='<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'});
+  var html='<section class="proj-head"><h1 data-words>'+p.title+'</h1>'+
+    (meta?'<dl class="rv">'+meta+'</dl>':'<span></span>')+(p.text?'<p class="rv">'+p.text+'</p>':'')+'</section><section class="gallery">';
+  p.imgs.forEach(function(n){html+='<figure><img loading="lazy" src="assets/Project '+p.id+'/('+n+').webp" alt="'+p.title+' '+n+'"></figure>'});
+  document.getElementById('main').innerHTML=html+'</section>';
+  document.querySelectorAll('.gallery img').forEach(function(im){function f(){im.parentElement.classList.toggle('land',im.naturalWidth>=im.naturalHeight*1.15)}if(im.complete)f();else im.addEventListener('load',f)});
+  var pv=PROJECTS[(idx+PROJECTS.length-1)%PROJECTS.length], nx=PROJECTS[(idx+1)%PROJECTS.length];
+  document.getElementById('prev').href='project.html?p='+pv.id; document.getElementById('prev').textContent='← '+pv.title;
+  document.getElementById('next').href='project.html?p='+nx.id; document.getElementById('next').textContent=nx.title+' →';
+</script>
+</body>
+</html>
