@@ -35,12 +35,17 @@
   [['Location',p.loc],['Type',p.type],['Built area',p.area]].forEach(function(r){if(r[1])meta+='<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'});
   var html='<section class="proj-head"><h1 data-words>'+p.title+'</h1>'+
     (meta?'<dl class="rv">'+meta+'</dl>':'<span></span>')+(p.text?'<p class="rv">'+p.text+'</p>':'')+'</section><section class="gallery">';
-  p.imgs.forEach(function(n){html+='<figure><img loading="lazy" src="assets/Project '+p.id+'/('+n+').webp" alt="'+p.title+' '+n+'"></figure>'});
+  p.imgs.forEach(function(n){html+='<figure><img loading="lazy" decoding="async" src="assets/Project '+p.id+'/('+n+').webp" alt="'+p.title+' '+n+'"></figure>'});
   document.getElementById('main').innerHTML=html+'</section>';
-  document.querySelectorAll('.gallery img').forEach(function(im){function f(){im.parentElement.classList.toggle('land',im.naturalWidth>=im.naturalHeight*1.15)}if(im.complete)f();else im.addEventListener('load',f)});
+  document.querySelectorAll('.gallery img').forEach(function(im){function f(){if(im.naturalHeight)im.parentElement.style.setProperty('--r',(im.naturalWidth/im.naturalHeight).toFixed(3))}if(im.complete)f();else im.addEventListener('load',f)});
   var pv=PROJECTS[(idx+PROJECTS.length-1)%PROJECTS.length], nx=PROJECTS[(idx+1)%PROJECTS.length];
   document.getElementById('prev').href='project.html?p='+pv.id; document.getElementById('prev').textContent='← '+pv.title;
   document.getElementById('next').href='project.html?p='+nx.id; document.getElementById('next').textContent=nx.title+' →';
+  /* click or tap a picture to see it large; click, tap or Esc to close */
+  var lb=document.createElement('div');lb.id='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+  document.querySelector('.gallery').addEventListener('click',function(e){var im=e.target.closest&&e.target.closest('figure img');if(!im)return;lb.firstChild.src=im.currentSrc||im.src;lb.classList.add('on')});
+  lb.addEventListener('click',function(){lb.classList.remove('on')});
+  addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
 </script>
 </body>
 </html>
