@@ -176,3 +176,19 @@ window.STAGES=[
     runLoader();
   });
 })();
+
+/* private door: nothing is shown. Type the word "studio" (no field needs to be focused), or press and hold the (c) line for 1.5 s on a phone. */
+(function(){
+  var U="https://design-studio-ilv9.onrender.com";                                   /* the console's address, e.g. https://console.studiounitzero.in  (empty = the door does nothing) */
+  if(!U)return;
+  function go(){location.href=atob(U)}
+  U=btoa(U);
+  var w="studio",i=0;
+  addEventListener("keydown",function(e){
+    var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||e.ctrlKey||e.metaKey||e.altKey)return;
+    i=(e.key||"").toLowerCase()===w[i]?i+1:((e.key||"").toLowerCase()===w[0]?1:0);
+    if(i===w.length){i=0;go()}
+  });
+  var t0;document.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest(".cp")){clearTimeout(t0);t0=setTimeout(go,1500)}});
+  ["pointerup","pointerleave","pointercancel","scroll"].forEach(function(ev){document.addEventListener(ev,function(){clearTimeout(t0)},true)});
+})();
